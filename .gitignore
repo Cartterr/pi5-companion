@@ -1,0 +1,19 @@
+# Built or private. Nothing here belongs in history.
+.build/
+artifacts/
+*.xcodeproj/
+*.xcuserstate
+.DS_Store
+__pycache__/
+*.pyc
+.simulator-udid
+.simulator-small-udid
+*.log
+secrets/
+.phone-host
+.simulator-more
+# Values of one owner
+Local.xcconfig
+.pi-ssh
+.phone-udid
+docs/state.md

@@ -1,0 +1,1 @@
+{"events":[{"id":2,"at":1798174087.065,"kind":"mark","severity":"info","title":"The charger has stopped","detail":"Left from José’s iPhone","data":{}},{"id":1,"at":1798153835.55,"kind":"boot","severity":"info","title":"The Pi started","detail":"Kernel 6.18.60","data":{}}],"last":2}

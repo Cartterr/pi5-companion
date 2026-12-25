@@ -1,0 +1,55 @@
+[Unit]
+Description=Pi companion, answers the phone behind Tailscale Serve
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/python3 -I -B -u /usr/local/lib/pi5-companion/web.py
+User=pi5c-web
+UMask=0027
+Restart=always
+RestartSec=5
+
+Nice=5
+OOMScoreAdjust=500
+LimitDATA=512M
+TasksMax=48
+
+ReadWritePaths=/run/pi5-companion/watch
+ProtectHome=yes
+PrivateUsers=yes
+PrivateDevices=yes
+ProtectProc=invisible
+ProcSubset=pid
+RemoveIPC=yes
+CapabilityBoundingSet=
+
+# Only programs on this Pi reach it, only on this port, and it cannot call out.
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+SocketBindDeny=any
+SocketBindAllow=ipv4:tcp:8095
+
+AmbientCapabilities=
+NoNewPrivileges=yes
+PrivateIPC=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target

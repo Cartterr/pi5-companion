@@ -1,0 +1,62 @@
+[Unit]
+Description=Pi companion, reads the sensors and keeps the history
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/python3 -I -B -u /usr/local/lib/pi5-companion/sampler.py
+User=pi5c-read
+SupplementaryGroups=i2c gpio video
+UMask=0027
+Restart=always
+RestartSec=5
+
+# Everything else on the Pi comes first. MemoryMax would do nothing, this Pi starts with cgroup_disable=memory.
+Nice=5
+OOMScoreAdjust=500
+LimitDATA=512M
+TasksMax=16
+
+ReadWritePaths=/var/lib/pi5-companion /run/pi5-companion/live /run/pi5-companion/spool
+ProtectHome=yes
+PrivateUsers=yes
+RemoveIPC=yes
+CapabilityBoundingSet=
+
+# pinctrl opens all five GPIO blocks even to look at one line.
+DevicePolicy=closed
+DeviceAllow=/dev/i2c-1 rw
+DeviceAllow=/dev/gpiochip0 rw
+DeviceAllow=/dev/gpiomem0 rw
+DeviceAllow=/dev/gpiomem1 rw
+DeviceAllow=/dev/gpiomem2 rw
+DeviceAllow=/dev/gpiomem3 rw
+DeviceAllow=/dev/gpiomem4 rw
+DeviceAllow=/dev/vcio_gencmd rw
+
+# It counts the traffic and the programs of the whole Pi, so it keeps their view (no PrivateNetwork, no ProtectProc). It gets no socket of any kind.
+RestrictAddressFamilies=none
+IPAddressDeny=any
+
+AmbientCapabilities=
+NoNewPrivileges=yes
+PrivateIPC=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target

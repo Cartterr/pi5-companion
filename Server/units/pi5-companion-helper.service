@@ -1,0 +1,57 @@
+[Unit]
+Description=Pi companion, checks signatures and carries out a short list of commands
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/python3 -I -B -u /usr/local/lib/pi5-companion/helper.py
+# Root, because the service managers only listen to root. The group lets the web process knock on its socket.
+User=root
+Group=pi5c-web
+UMask=0027
+Restart=always
+RestartSec=5
+TimeoutStopSec=15
+
+Nice=5
+OOMScoreAdjust=500
+LimitDATA=512M
+TasksMax=64
+
+StateDirectory=pi5-companion-helper
+StateDirectoryMode=0700
+ReadWritePaths=/etc/pi5-companion /run/pi5-companion -/sys/class/leds/ACT
+# /run/user holds the picture of the desktop.
+ProtectHome=read-only
+InaccessiblePaths=/home /root
+PrivateDevices=yes
+# Reads two folders that are closed to everybody but the owner, the charge recorder's and /run/user/1000.
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH
+
+# It sees when services began (no ProtectProc). It has no network at all.
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+IPAddressDeny=any
+
+AmbientCapabilities=
+NoNewPrivileges=yes
+PrivateIPC=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target

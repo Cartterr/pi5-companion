@@ -1,0 +1,250 @@
+{
+ "fill-specializations": [
+  {
+   "value": {
+    "linear-gradient": [
+     "display-p3:0.11500,0.14000,0.18500,1.00000",
+     "display-p3:0.02000,0.02600,0.03800,1.00000"
+    ]
+   }
+  },
+  {
+   "appearance": "dark",
+   "value": {
+    "linear-gradient": [
+     "display-p3:0.06000,0.07200,0.09500,1.00000",
+     "display-p3:0.00800,0.01000,0.01600,1.00000"
+    ]
+   }
+  }
+ ],
+ "groups": [
+  {
+   "name": "Processor",
+   "specular": true,
+   "lighting": "individual",
+   "shadow": {
+    "kind": "neutral",
+    "opacity": 0.55
+   },
+   "translucency": {
+    "enabled": false,
+    "value": 0
+   },
+   "layers": [
+    {
+     "name": "chip",
+     "image-name": "chip.svg",
+     "glass": true,
+     "fill-specializations": [
+      {
+       "value": {
+        "linear-gradient": [
+         "display-p3:1.00000,0.99000,0.96000,1.00000",
+         "display-p3:1.00000,0.83000,0.62000,1.00000"
+        ]
+       }
+      },
+      {
+       "appearance": "tinted",
+       "value": {
+        "solid": "extended-gray:1.00000,1.00000"
+       }
+      }
+     ]
+    },
+    {
+     "name": "edge",
+     "image-name": "edge.svg",
+     "glass": true,
+     "fill-specializations": [
+      {
+       "value": "none"
+      },
+      {
+       "appearance": "tinted",
+       "value": {
+        "solid": "extended-gray:0.60000,1.00000"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Board",
+   "specular": true,
+   "lighting": "individual",
+   "shadow": {
+    "kind": "neutral",
+    "opacity": 0.6
+   },
+   "translucency": {
+    "enabled": true,
+    "value": 0.42
+   },
+   "blur-material": 0.35,
+   "layers": [
+    {
+     "name": "ports",
+     "image-name": "ports.svg",
+     "glass": true,
+     "fill": "none"
+    },
+    {
+     "name": "ink",
+     "image-name": "ink.svg",
+     "glass": false,
+     "fill-specializations": [
+      {
+       "value": "none"
+      },
+      {
+       "appearance": "tinted",
+       "value": {
+        "solid": "extended-gray:1.00000,1.00000"
+       }
+      }
+     ]
+    },
+    {
+     "name": "board",
+     "image-name": "board.svg",
+     "glass": true,
+     "fill-specializations": [
+      {
+       "value": {
+        "linear-gradient": [
+         "display-p3:0.30000,0.34500,0.42000,1.00000",
+         "display-p3:0.12000,0.14500,0.19000,1.00000"
+        ]
+       }
+      },
+      {
+       "appearance": "tinted",
+       "value": {
+        "solid": "extended-gray:0.30000,1.00000"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Cells",
+   "specular": true,
+   "lighting": "individual",
+   "shadow": {
+    "kind": "layer-color",
+    "opacity": 0.9
+   },
+   "translucency": {
+    "enabled": false,
+    "value": 0
+   },
+   "layers": [
+    {
+     "name": "rims",
+     "image-name": "rims.svg",
+     "glass": false,
+     "fill-specializations": [
+      {
+       "value": "none"
+      },
+      {
+       "appearance": "tinted",
+       "value": {
+        "solid": "extended-gray:1.00000,1.00000"
+       }
+      }
+     ]
+    },
+    {
+     "name": "ends",
+     "image-name": "ends.svg",
+     "glass": true,
+     "fill-specializations": [
+      {
+       "value": "none"
+      },
+      {
+       "appearance": "tinted",
+       "value": {
+        "solid": "extended-gray:0.35000,1.00000"
+       }
+      }
+     ]
+    },
+    {
+     "name": "cell 4",
+     "image-name": "cell3.svg",
+     "glass": true,
+     "fill-specializations": [
+      {
+       "value": "none"
+      },
+      {
+       "appearance": "tinted",
+       "value": {
+        "solid": "extended-gray:0.62000,1.00000"
+       }
+      }
+     ]
+    },
+    {
+     "name": "cell 3",
+     "image-name": "cell2.svg",
+     "glass": true,
+     "fill-specializations": [
+      {
+       "value": "none"
+      },
+      {
+       "appearance": "tinted",
+       "value": {
+        "solid": "extended-gray:0.62000,1.00000"
+       }
+      }
+     ]
+    },
+    {
+     "name": "cell 2",
+     "image-name": "cell1.svg",
+     "glass": true,
+     "fill-specializations": [
+      {
+       "value": "none"
+      },
+      {
+       "appearance": "tinted",
+       "value": {
+        "solid": "extended-gray:0.62000,1.00000"
+       }
+      }
+     ]
+    },
+    {
+     "name": "cell 1",
+     "image-name": "cell0.svg",
+     "glass": true,
+     "fill-specializations": [
+      {
+       "value": "none"
+      },
+      {
+       "appearance": "tinted",
+       "value": {
+        "solid": "extended-gray:0.62000,1.00000"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "supported-platforms": {
+  "squares": [
+   "iOS"
+  ]
+ }
+}

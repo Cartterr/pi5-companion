@@ -1,0 +1,4 @@
+// What differs from one owner to the next. Put your own values in Local.xcconfig, which git ignores.
+DEVELOPMENT_TEAM =
+PI_HOST = pi5.your-tailnet.ts.net:8446
+#include? "Local.xcconfig"

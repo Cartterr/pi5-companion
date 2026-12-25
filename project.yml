@@ -1,0 +1,94 @@
+name: PiCompanion
+options:
+  bundleIdPrefix: com.josecarter
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Settings.xcconfig
+  Release: Settings.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.1"
+    CURRENT_PROJECT_VERSION: "6"
+    TARGETED_DEVICE_FAMILY: "1"
+    GENERATE_INFOPLIST_FILE: NO
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    MTL_FAST_MATH: YES
+targets:
+  PiCompanion:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Stage
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.josecarter.pi5companion
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_OBJC_BRIDGING_HEADER: Stage/StageShared.h
+        CODE_SIGN_ENTITLEMENTS: App/Shared.entitlements
+    dependencies:
+      - target: PiWidgets
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleName: Pi 5
+        PiHost: $(PI_HOST)
+        CFBundleDisplayName: Pi 5
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CADisableMinimumFrameDurationOnPhone: true
+        ITSAppUsesNonExemptEncryption: false
+        UIUserInterfaceStyle: Dark
+        UILaunchScreen:
+          UIColorName: Launch
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSSupportsLiveActivities: true
+        INAlternativeAppNames:
+          - INAlternativeAppName: my Pi
+          - INAlternativeAppName: Raspberry
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers: [com.josecarter.pi5companion.read]
+        NSFaceIDUsageDescription: Face ID signs a restart or shutdown so nobody else can send one from this phone.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.josecarter.pi5companion
+            CFBundleURLSchemes: [pi5companion]
+  PiWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widgets
+      # What the widgets share with the app. tools/check.sh reads this list too.
+      - path: App/Model/Wire.swift
+      - path: App/Model/Say.swift
+      - path: App/Model/Keys.swift
+      - path: App/Model/Wireless.swift
+      - path: App/Model/Ink.swift
+      - path: App/Model/Stack.swift
+      - path: App/Model/Peek.swift
+      - path: App/Model/Ask.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.josecarter.pi5companion.widgets
+        CODE_SIGN_ENTITLEMENTS: App/Shared.entitlements
+        SKIP_INSTALL: YES
+    info:
+      path: Widgets/Info.plist
+      properties:
+        CFBundleDisplayName: Pi 5
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+schemes:
+  PiCompanion:
+    build:
+      targets:
+        PiCompanion: all
+    run:
+      config: Debug
+    archive:
+      config: Release

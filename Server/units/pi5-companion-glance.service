@@ -1,0 +1,12 @@
+[Unit]
+Description=Pi companion, takes one picture of the desktop for the phone
+# Six pictures in ten seconds are fine, the helper lets only one be taken at a time.
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/pi5-companion/glance.sh
+TimeoutStartSec=15
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+SystemCallArchitectures=native

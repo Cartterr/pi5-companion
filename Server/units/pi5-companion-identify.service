@@ -1,0 +1,12 @@
+[Unit]
+Description=Pi companion, ripples on the screen so people see which Pi this is
+
+[Service]
+Type=oneshot
+# The helper writes the name of the phone that asked.
+EnvironmentFile=-/run/pi5-companion/phone
+ExecStart=/usr/local/lib/pi5-companion/identify "${PHONE}"
+TimeoutStartSec=15
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+SystemCallArchitectures=native

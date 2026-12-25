@@ -1,0 +1,155 @@
+{
+ "about": "What the real Pi answered on 24 December 2026 while it charged. Network addresses are replaced, everything else is as captured.",
+ "pinctrl -p": " 1: 3v3\n 2: 5v\n 3: a3    pu | hi // GPIO2 = SDA1\n 4: 5v\n 5: a3    pu | hi // GPIO3 = SCL1\n 6: gnd\n 7: no    pu | -- // GPIO4 = none\n 8: no    pd | -- // GPIO14 = none\n 9: gnd\n10: no    pd | -- // GPIO15 = none\n11: no    pd | -- // GPIO17 = none\n12: no    pd | -- // GPIO18 = none\n13: no    pd | -- // GPIO27 = none\n14: gnd\n15: no    pd | -- // GPIO22 = none\n16: no    pd | -- // GPIO23 = none\n17: 3v3\n18: no    pd | -- // GPIO24 = none\n19: no    pd | -- // GPIO10 = none\n20: gnd\n21: no    pd | -- // GPIO9 = none\n22: no    pd | -- // GPIO25 = none\n23: no    pd | -- // GPIO11 = none\n24: no    pu | -- // GPIO8 = none\n25: gnd\n26: no    pu | -- // GPIO7 = none\n27: ip    pu | hi // GPIO0 = input\n28: ip    pu | hi // GPIO1 = input\n29: no    pu | -- // GPIO5 = none\n30: gnd\n31: ip    pu | hi // GPIO6 = input\n32: no    pd | -- // GPIO12 = none\n33: no    pd | -- // GPIO13 = none\n34: gnd\n35: no    pd | -- // GPIO19 = none\n36: no    pd | -- // GPIO16 = none\n37: no    pd | -- // GPIO26 = none\n38: no    pd | -- // GPIO20 = none\n39: gnd\n40: no    pd | -- // GPIO21 = none\n",
+ "pinctrl get 6": " 6: ip    pu | hi // GPIO6 = input\n",
+ "vcgencmd pmic_read_adc": " 3V7_WL_SW_A current(0)=0.09759300A\n   3V3_SYS_A current(1)=0.17078780A\n   1V8_SYS_A current(2)=0.26057330A\n  DDR_VDD2_A current(3)=0.08978556A\n  DDR_VDDQ_A current(4)=0.00343140A\n   1V1_SYS_A current(5)=0.39427570A\n    0V8_SW_A current(6)=0.43721660A\n  VDD_CORE_A current(7)=3.42912000A\n   3V3_DAC_A current(17)=0.00048840A\n   3V3_ADC_A current(18)=0.00061050A\n   0V8_AON_A current(16)=0.00396825A\n      HDMI_A current(22)=0.01941390A\n 3V7_WL_SW_V volt(8)=3.69606400V\n   3V3_SYS_V volt(9)=3.30168200V\n   1V8_SYS_V volt(10)=1.79926600V\n  DDR_VDD2_V volt(11)=1.11098800V\n  DDR_VDDQ_V volt(12)=0.60256350V\n   1V1_SYS_V volt(13)=1.10183000V\n    0V8_SW_V volt(14)=0.79926660V\n  VDD_CORE_V volt(15)=0.83540820V\n   3V3_DAC_V volt(20)=3.30860500V\n   3V3_ADC_V volt(21)=3.30127900V\n   0V8_AON_V volt(19)=0.79824100V\n      HDMI_V volt(23)=5.13488000V\n     EXT5V_V volt(24)=5.14292000V\n      BATT_V volt(25)=0.00854700V\n",
+ "vcgencmd get_throttled": "throttled=0x0\n",
+ "proc": {
+  "stat": "cpu  131441 1489 39977 2535787 6222 0 142 0 0 0\ncpu0 32691 385 9674 634356 1368 0 64 0 0 0\ncpu1 31633 392 9735 635501 1522 0 34 0 0 0\ncpu2 33631 336 10742 632440 1601 0 21 0 0 0\ncpu3 33485 375 9825 633488 1729 0 22 0 0 0\n",
+  "meminfo": "MemTotal:       16603312 kB\nMemFree:        13292704 kB\nMemAvailable:   15526848 kB\nBuffers:          154416 kB\nCached:          2246368 kB\nSwapCached:            0 kB\nActive:          2111856 kB\nInactive:         898176 kB\nActive(anon):     718896 kB\nInactive(anon):        0 kB\nActive(file):    1392960 kB\nInactive(file):   898176 kB\nUnevictable:       12528 kB\nMlocked:               0 kB\nSwapTotal:       2097136 kB\nSwapFree:        2097136 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:               288 kB\nWriteback:             0 kB\nAnonPages:        622000 kB\nMapped:           612000 kB\nShmem:            110384 kB\nKReclaimable:      58512 kB\nSlab:             116656 kB\nSReclaimable:      58512 kB\nSUnreclaim:        58144 kB\nKernelStack:        7200 kB\nPageTables:        17152 kB\nSecPageTables:       160 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    10398784 kB\nCommitted_AS:    3148560 kB\nVmallocTotal:   68447887360 kB\nVmallocUsed:       73584 kB\nVmallocChunk:          0 kB\nPercpu:              960 kB\nCmaTotal:          65536 kB\nCmaFree:           55296 kB\nBalloon:               0 kB\n",
+  "loadavg": "0.36 0.35 0.29 3/444 190569\n",
+  "net/dev": "Inter-|   Receive                                                |  Transmit\n face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed\n    lo:  150693    1311    0    0    0     0          0         0   150693    1311    0    0    0     0       0          0\n  eth0:  295362    3221    2    0    0     2          0      2849   528817    3105    0    0    0     0       0          0\n wlan0: 19567302   58025    0   23    0     0          0     16410 13711416   32297    0    0    0     0       0          0\ntailscale0: 1122104    9451    0    0    0     0          0         0  9668351    4432    0    0    0     0       0          0\n",
+  "net/route": "Iface\tDestination\tGateway \tFlags\tRefCnt\tUse\tMetric\tMask\t\tMTU\tWindow\tIRTT                                                       \nwlan0\t00000000\t0100000A\t0003\t0\t0\t600\t00000000\t0\t0\t0                                                                            \nwlan0\t0000000A\t00000000\t0001\t0\t0\t600\t00FFFFFF\t0\t0\t0                                                                            \neth0\t0001000A\t00000000\t0001\t0\t0\t100\t00FFFFFF\t0\t0\t0                                                                             \n",
+  "net/wireless": "Inter-| sta-|   Quality        |   Discarded packets               | Missed | WE\n face | tus | link level noise |  nwid  crypt   frag  retry   misc | beacon | 22\n wlan0: 0000   53.  -57.  -256        0      0      0    353      0        0\n",
+  "net/if_inet6": "fd7a115ca1e000000000000000000001 04 80 00 80 tailscale0\nfe800000000000000000000000000001 04 40 20 80 tailscale0\nfe800000000000000000000000000001 03 40 20 80    wlan0\n00000000000000000000000000000001 01 80 10 80       lo\nfe800000000000000000000000000001 02 40 20 80     eth0\n"
+ },
+ "disk": {
+  "dev": "8:2",
+  "real": "/sys/devices/platform/axi/1000120000.pcie/1f00300000.usb/xhci-hcd.1/usb4/4-1/4-1:1.0/host0/target0:0:0/0:0:0:0/block/sda/sda2",
+  "stat": "   21006    18514  4194331    25516     8286    10910   505984    62224        0    58448    95611        0        0        0        0     2549     7870\n"
+ },
+ "usb": {
+  "1-0:1.0": {
+   "real": "/sys/devices/platform/axi/1000120000.pcie/1f00200000.usb/xhci-hcd.0/usb1/1-0:1.0",
+   "bInterfaceClass": "09\n",
+   "driver": "hub",
+   "ports": {
+    "usb1-port1": true,
+    "usb1-port2": false
+   }
+  },
+  "1-2": {
+   "real": "/sys/devices/platform/axi/1000120000.pcie/1f00200000.usb/xhci-hcd.0/usb1/1-2",
+   "idVendor": "214b\n",
+   "idProduct": "7250\n",
+   "product": "USB2.0 HUB\n",
+   "speed": "480\n",
+   "bDeviceClass": "09\n",
+   "driver": "usb"
+  },
+  "1-2.1": {
+   "real": "/sys/devices/platform/axi/1000120000.pcie/1f00200000.usb/xhci-hcd.0/usb1/1-2/1-2.1",
+   "idVendor": "046d\n",
+   "idProduct": "c52b\n",
+   "manufacturer": "Logitech\n",
+   "product": "USB Receiver\n",
+   "speed": "12\n",
+   "bDeviceClass": "00\n",
+   "driver": "usb"
+  },
+  "1-2.1:1.0": {
+   "real": "/sys/devices/platform/axi/1000120000.pcie/1f00200000.usb/xhci-hcd.0/usb1/1-2/1-2.1/1-2.1:1.0",
+   "bInterfaceClass": "03\n",
+   "driver": "usbhid"
+  },
+  "1-2.1:1.1": {
+   "real": "/sys/devices/platform/axi/1000120000.pcie/1f00200000.usb/xhci-hcd.0/usb1/1-2/1-2.1/1-2.1:1.1",
+   "bInterfaceClass": "03\n",
+   "driver": "usbhid"
+  },
+  "1-2.1:1.2": {
+   "real": "/sys/devices/platform/axi/1000120000.pcie/1f00200000.usb/xhci-hcd.0/usb1/1-2/1-2.1/1-2.1:1.2",
+   "bInterfaceClass": "03\n",
+   "driver": "usbhid"
+  },
+  "1-2:1.0": {
+   "real": "/sys/devices/platform/axi/1000120000.pcie/1f00200000.usb/xhci-hcd.0/usb1/1-2/1-2:1.0",
+   "bInterfaceClass": "09\n",
+   "driver": "hub"
+  },
+  "2-0:1.0": {
+   "real": "/sys/devices/platform/axi/1000120000.pcie/1f00200000.usb/xhci-hcd.0/usb2/2-0:1.0",
+   "bInterfaceClass": "09\n",
+   "driver": "hub",
+   "ports": {
+    "usb2-port1": true
+   }
+  },
+  "3-0:1.0": {
+   "real": "/sys/devices/platform/axi/1000120000.pcie/1f00300000.usb/xhci-hcd.1/usb3/3-0:1.0",
+   "bInterfaceClass": "09\n",
+   "driver": "hub",
+   "ports": {
+    "usb3-port2": false,
+    "usb3-port1": true
+   }
+  },
+  "4-0:1.0": {
+   "real": "/sys/devices/platform/axi/1000120000.pcie/1f00300000.usb/xhci-hcd.1/usb4/4-0:1.0",
+   "bInterfaceClass": "09\n",
+   "driver": "hub",
+   "ports": {
+    "usb4-port1": true
+   }
+  },
+  "4-1": {
+   "real": "/sys/devices/platform/axi/1000120000.pcie/1f00300000.usb/xhci-hcd.1/usb4/4-1",
+   "idVendor": "090c\n",
+   "idProduct": "1000\n",
+   "manufacturer": "Samsung\n",
+   "product": "Flash Drive FIT\n",
+   "speed": "5000\n",
+   "bDeviceClass": "00\n",
+   "driver": "usb"
+  },
+  "4-1:1.0": {
+   "real": "/sys/devices/platform/axi/1000120000.pcie/1f00300000.usb/xhci-hcd.1/usb4/4-1/4-1:1.0",
+   "bInterfaceClass": "08\n",
+   "driver": "usb-storage"
+  },
+  "usb1": {
+   "real": "/sys/devices/platform/axi/1000120000.pcie/1f00200000.usb/xhci-hcd.0/usb1",
+   "idVendor": "1d6b\n",
+   "idProduct": "0002\n",
+   "manufacturer": "Linux 6.18.60+rpt-rpi-2712 xhci-hcd\n",
+   "product": "xHCI Host Controller\n",
+   "speed": "480\n",
+   "bDeviceClass": "09\n",
+   "driver": "usb"
+  },
+  "usb2": {
+   "real": "/sys/devices/platform/axi/1000120000.pcie/1f00200000.usb/xhci-hcd.0/usb2",
+   "idVendor": "1d6b\n",
+   "idProduct": "0003\n",
+   "manufacturer": "Linux 6.18.60+rpt-rpi-2712 xhci-hcd\n",
+   "product": "xHCI Host Controller\n",
+   "speed": "5000\n",
+   "bDeviceClass": "09\n",
+   "driver": "usb"
+  },
+  "usb3": {
+   "real": "/sys/devices/platform/axi/1000120000.pcie/1f00300000.usb/xhci-hcd.1/usb3",
+   "idVendor": "1d6b\n",
+   "idProduct": "0002\n",
+   "manufacturer": "Linux 6.18.60+rpt-rpi-2712 xhci-hcd\n",
+   "product": "xHCI Host Controller\n",
+   "speed": "480\n",
+   "bDeviceClass": "09\n",
+   "driver": "usb"
+  },
+  "usb4": {
+   "real": "/sys/devices/platform/axi/1000120000.pcie/1f00300000.usb/xhci-hcd.1/usb4",
+   "idVendor": "1d6b\n",
+   "idProduct": "0003\n",
+   "manufacturer": "Linux 6.18.60+rpt-rpi-2712 xhci-hcd\n",
+   "product": "xHCI Host Controller\n",
+   "speed": "5000\n",
+   "bDeviceClass": "09\n",
+   "driver": "usb"
+  }
+ },
+ "usb.ids": [
+  "046d  Logitech, Inc.",
+  "214b  Huasheng Electronics"
+ ]
+}
