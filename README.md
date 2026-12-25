@@ -14,6 +14,7 @@ Liquid Glass on top, a hand written Metal renderer underneath, and a small harde
 ![Raspberry Pi 5](https://img.shields.io/badge/Raspberry_Pi-5-c51a4a?logo=raspberrypi&logoColor=white)
 ![Python 3.13](https://img.shields.io/badge/Python-3.13-3776ab?logo=python&logoColor=white)
 ![Tailscale](https://img.shields.io/badge/Tailscale-only-242424?logo=tailscale&logoColor=white)
+![MIT licence](https://img.shields.io/badge/licence-MIT-5e5ce6)
 ![No app dependencies](https://img.shields.io/badge/app_dependencies-none-34c759)
 
 <img src="docs/media/tour.gif" width="820" alt="Three iPhones side by side. The exploded drawing of the Pi turns under a finger, a finger on the chart takes the whole drawing back in time, and the last minute of the four processor cores stands as a moving landscape on the chip">
@@ -328,7 +329,7 @@ The full description is in [docs/contract.md](docs/contract.md).
 
 The board follows the official Raspberry Pi 5 STEP model, which is under the MIT licence. The X1202 is drawn by hand from published measurements. Many ideas about motion came from work shown on Inspora at https://www.inspora.design, and each one is credited in [docs/sources.md](docs/sources.md).
 
-No licence has been chosen for this repository yet, so all rights stay with the author for now. If you want to use a part of it, open an issue.
+This project is under the [MIT licence](LICENSE). Use it, change it and share it, and keep the copyright notice. The parts that come from others keep their own notices, listed in [docs/sources.md](docs/sources.md).
 
 Raspberry Pi is a trademark of Raspberry Pi Ltd. This is a personal project that is not made or approved by Raspberry Pi Ltd, Geekworm, Tailscale or Apple.
 
