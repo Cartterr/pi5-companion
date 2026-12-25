@@ -69,41 +69,25 @@ These five are real readings of the real Pi while it ran on its cells. The clock
 The phone and the Pi only meet inside a private Tailscale network. Nothing listens on the local network or on the internet.
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph phone["iPhone, iOS 26"]
-    direction TB
-    UI["SwiftUI and Liquid Glass<br/>five screens over one stage"]
-    Stage["Stage<br/>Metal renderer on its own thread"]
-    Model["Pi model<br/>state, history, receipts"]
-    Keys["Secure Enclave<br/>two P256 keys"]
-    Extra["Widgets, Live Activity,<br/>Control Center, Siri"]
-    UI --> Stage
-    Model --> UI
-    Model --> Stage
-    Keys --> Model
+    Keys["Secure Enclave<br/>two P256 keys"] --> Model["Pi model<br/>state, history, receipts"]
+    Model --> UI["SwiftUI and Liquid Glass<br/>five screens"]
+    Model --> Stage["Metal stage<br/>on its own thread"]
+    Extra["Widgets, Live Activity<br/>Control Center, Siri"]
   end
-
-  subgraph tailnet["Tailscale, WireGuard"]
-    Serve["Tailscale Serve<br/>HTTPS 8446"]
-  end
-
-  subgraph pi["Raspberry Pi 5"]
-    direction TB
-    Web["web.py<br/>no privileges, no way out"]
-    Sampler["sampler.py<br/>reads sensors, writes history"]
-    Helper["helper.py<br/>root, no network,<br/>checks every signature"]
-    DB[("SQLite<br/>60 days")]
-    HW["X1202 gauge on I2C<br/>GPIO6, PMIC, thermal, fan"]
-    Sys["systemd, LED,<br/>desktop ripple"]
-    HW --> Sampler --> DB
-    Sampler --> Web
-    DB --> Web
-    Web -- "unix socket" --> Helper --> Sys
-  end
-
-  Model <-- "JSON and server sent events" --> Serve
+  Model <-->|"JSON and server sent events"| Serve
   Extra <--> Serve
-  Serve <-- "127.0.0.1 port 8095" --> Web
+  Serve["Tailscale Serve, HTTPS 8446<br/>inside WireGuard"]
+  Serve <-->|"127.0.0.1 port 8095"| Web
+  subgraph pi["Raspberry Pi 5"]
+    Web["web.py<br/>no privileges, no way out"]
+    Web <-->|"unix socket"| Helper["helper.py<br/>root, no network<br/>checks every signature"]
+    Sampler["sampler.py<br/>reads, never writes to hardware"] -->|"live snapshot"| Web
+    Sampler --> DB[("SQLite, 60 days")] --> Web
+    HW["X1202 gauge, GPIO6<br/>PMIC, thermal, fan"] --> Sampler
+    Helper --> Sys["systemd, LED<br/>desktop ripple"]
+  end
 ```
 
 ### How a reading travels
@@ -160,7 +144,7 @@ Each system has its own service, history and list of phones, so each one is pair
 
 ## Security model
 
-A token can read. Only a signature can act. Only a face can switch the Pi off.
+A token can read. Only a signature can act. Only Face ID or the passcode can switch the Pi off from the phone.
 
 | Level | Proof | Gives |
 |---|---|---|
