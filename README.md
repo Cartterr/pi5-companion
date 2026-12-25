@@ -6,7 +6,7 @@
 
 **A native iPhone app that turns a Raspberry Pi 5 on battery power into a living drawing you can hold, turn and command.**
 
-Liquid Glass on top, a hand written Metal renderer underneath, and a small hardened service on the Pi that trusts nothing but a signature from the Secure Enclave.
+Liquid Glass on top, a hand written Metal renderer underneath, and a small hardened service on the Pi that only acts on a signature from the Secure Enclave.
 
 ![iOS 26](https://img.shields.io/badge/iOS-26-0a84ff?logo=apple&logoColor=white)
 ![Swift 6](https://img.shields.io/badge/Swift-6-f05138?logo=swift&logoColor=white)
@@ -66,7 +66,7 @@ These five are real readings of the real Pi while it ran on its cells. The clock
 
 ## Architecture
 
-The phone and the Pi only meet inside a private Tailscale network. Nothing listens on the local network or on the internet.
+The phone and the Pi only meet inside a private Tailscale network. The service does not listen on the local network or on the internet.
 
 ```mermaid
 flowchart TB
