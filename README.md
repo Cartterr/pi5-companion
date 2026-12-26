@@ -216,6 +216,7 @@ flowchart LR
 | [Server](Server) | Sampler, web process, root helper, command line tool, systemd units, installer that rolls back by itself | Python, Bash |
 | [Server/desktop](Server/desktop) | The ripple that Identify draws over the Pi's desktop | C, Wayland layer shell |
 | [X1202](X1202) | Reads the Geekworm X1202 and shuts the Pi down cleanly when the cells run low | Python |
+| [Windows](Windows) | The Overview as a widget on the desktop of a PC. It reads over SSH, `install.ps1 user@address` builds it and starts it at every sign in | C#, WPF |
 | [docs](docs) | The [API contract](docs/contract.md), the hardening notes and [where every idea and shape came from](docs/sources.md) | |
 | [tools](tools) | Builds on a remote Mac, films the simulator, drives a real phone, checks the words | Bash, Python, Swift |
 
