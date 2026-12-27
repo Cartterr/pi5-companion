@@ -108,9 +108,11 @@ class Sampling(unittest.TestCase):
     def test_snapshot(self):
         now = self.later()
         self.assertEqual(now["power"] | {"rails": 0, "inputSince": 0}, {
-            "input": "external", "inputSince": 0, "packV": 3.82, "socPct": 18.27734375, "gaugeAt": now["capturedAt"], "piInputV": 5.14292, "watts": 5.25, "rails": 0,
+            "input": "external", "inputSince": 0, "packV": 3.82, "socPct": now["power"]["socPct"], "gaugePct": 18.27734375, "gaugeAt": now["capturedAt"], "piInputV": 5.14292, "watts": 5.25, "rails": 0,
             "declaredSupplyMA": 5000, "protection": "armed", "protectionV": 3.3, "trend": None})
         self.assertIsNone(now["power"]["inputSince"])  # nobody saw the adapter being connected
+        self.assertAlmostEqual(now["power"]["socPct"], 32.5, 0)
+        self.assertAlmostEqual(float(get("/run/pi5-companion/level/percent")), now["power"]["socPct"], 2)
         cpu = now["cpu"]
         self.assertEqual((cpu["temperatureC"], cpu["frequencyMHz"], cpu["minMHz"], cpu["maxMHz"], cpu["fanRPM"], cpu["firmwareFlags"], cpu["average"]), (57.3, 1500, 1500, 2400, 3597, 0, [0.36, 0.35, 0.29]))
         self.assertEqual(now["memory"]["used"] + now["memory"]["available"], now["memory"]["total"])
@@ -131,7 +133,7 @@ class Sampling(unittest.TestCase):
         self.assertEqual((now["node"]["drive"], now["node"]["desktop"], now["cpu"]["governor"], now["cpu"]["maxMHz"]), ("sd", False, "powersave", 1500))
         self.assertNotEqual(now["node"]["id"], usb["node"]["id"])
         self.assertEqual((now["disk"]["name"], now["disk"]["label"]), ("mmcblk0", "microSD card"))
-        self.assertEqual((now["power"]["socPct"], now["power"]["protection"], now["sources"]["system"]["ok"]), (18.27734375, "armed", True))
+        self.assertEqual((now["power"]["gaugePct"], now["power"]["protection"], now["sources"]["system"]["ok"]), (18.27734375, "armed", True))
 
     def test_rates_and_load(self):
         self.later()
@@ -147,6 +149,7 @@ class Sampling(unittest.TestCase):
             self.assertEqual((now["power"]["packV"], now["power"]["socPct"], now["power"]["gaugeAt"]), (None, None, None), words)
             self.assertEqual((now["sources"]["gauge"]["ok"], now["sources"]["gauge"]["error"]), (False, "The battery gauge could not be read"))
             self.assertEqual(now["power"]["input"], "external")  # the others go on
+            self.assertEqual(get("/run/pi5-companion/level/percent"), "")
         pi.tool("pinctrl", pi.says(" 6: no    pu | -- // GPIO6 = none"))
         pi.tool("vcgencmd", "echo error=1 error_msg='Command not registered'\n")
         os.unlink(ROOT + "/sys/class/hwmon/hwmon2/fan1_input")
@@ -239,21 +242,21 @@ class Sampling(unittest.TestCase):
         self.assertIsNone(since(25))  # its last look was five seconds before the Pi started again
         self.assertEqual(since(1), round(run["startedAt"], 3))
 
+    def says(self, percent):
+        with mock.patch.object(self.sampler.cells, "follow", lambda *_: percent):
+            return self.later()
+
     def test_charge_events(self):
-        pi.gauge(3.5, 19.99609375)
-        self.later()
+        self.says(19.99609375)
         for percent in (20, 19.99, 20.2, 31, 99.9, 99.996, 100, 99.99, 100, 100, 100.5, 100):
-            pi.gauge(4.1, percent)
-            self.later()
-        self.assertEqual([title for title, in self.stored("title")][1:], ["Charge passed 20%", "Charge passed 30%", "Charge passed 90%", "The gauge reads 100%"])
+            self.says(percent)
+        self.assertEqual([title for title, in self.stored("title")][1:], ["Charge passed 20%", "Charge passed 30%", "Charge passed 90%", "The cells are full"])
 
     def test_low_events(self):
-        pi.gauge(3.6, 21)
-        self.later()
+        self.says(21)
         pi.adapter(False)
         for percent in (21, 20, 19.9, 20.1, 19.8, 9.9, 4.9, 4.8):
-            pi.gauge(3.4, percent)
-            self.later()
+            self.says(percent)
         self.assertEqual([title for title, in self.stored("title")][2:], ["Charge below 20%", "Charge below 10%", "Charge below 5%"])
 
     def test_firmware_and_heat_events(self):

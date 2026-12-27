@@ -66,8 +66,9 @@ answers
   "power": {
     "input": "external",                  // "external", "battery" or null
     "inputSince": 1766617536.0,           // start of the current state if the Pi saw it begin, else null
-    "packV": 3.8, "socPct": 15.94921875,
-    "gaugeAt": 1766629995.0,              // when those two were read
+    "packV": 3.8, "socPct": 31.4,         // the share of the usable energy, worked out in Server/lib/cells.py. 0 is where the Pi shuts down
+    "gaugePct": 15.94921875,              // what the gauge of the X1202 says itself. It is made for other cells and reads far too low
+    "gaugeAt": 1766629995.0,              // when those were read
     "piInputV": 5.163,                    // EXT5V at the Pi
     "watts": 4.61,                        // sum of the rails the power chip measures, USB and fan are not in it
     "rails": [{"name": "VDD_CORE", "v": 0.8712, "a": 1.93}],

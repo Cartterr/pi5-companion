@@ -98,7 +98,7 @@ def build():
     tool("labwc", "")
     tool("systemctl", 'echo "$@" >> "$(dirname "$0")/../../systemctl.log"\n')
     put("/systemctl.log", "")
-    for folder in ("live", "watch", "spool", "auth", "live-charge"):
+    for folder in ("live", "level", "watch", "spool", "auth", "live-charge"):
         os.makedirs(f"{ROOT}/run/pi5-companion/{folder}")
     for folder in ("/etc/pi5-companion", "/var/lib/pi5-companion", "/var/lib/pi5-companion-helper", "/var/lib/x1202-charge-20261224", "/run/user/1000/pi5-companion"):
         os.makedirs(ROOT + folder)

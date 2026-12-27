@@ -20,6 +20,7 @@ except FileNotFoundError:
 ROOT = os.environ.get("PI5C_ROOT", "")
 RUN = ROOT + "/run/pi5-companion"
 LIVE, DEVICES, ANSWERS = RUN + "/live/live.json", RUN + "/live/devices.json", RUN + "/live/answers.json"
+LEVEL = RUN + "/level/percent"
 WATCHING, SPOOL, AUTH = RUN + "/watch/watching", RUN + "/spool", RUN + "/auth"
 CHARGE, CONTROL = RUN + "/live-charge/charge.json", RUN + "/control.sock"
 HISTORY = ROOT + "/var/lib/pi5-companion/history.db"

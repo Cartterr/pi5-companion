@@ -1,6 +1,8 @@
 # Each folder has one writer. The 2 in 2750 gives new files the group of the folder, so nobody needs the right to give files away.
 d /run/pi5-companion             0755 root      root      -
 d /run/pi5-companion/live        2750 pi5c-read pi5c-web  -
+# Only the percentage, for the meter on the desktop. Every account may read it.
+d /run/pi5-companion/level       0755 pi5c-read pi5c-read -
 d /run/pi5-companion/watch       0755 pi5c-web  pi5c-web  -
 d /run/pi5-companion/spool       2770 root      pi5c-read -
 d /run/pi5-companion/auth        2750 root      pi5c-web  -

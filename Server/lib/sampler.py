@@ -15,8 +15,9 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+import cells
 import devices
-from common import (ANSWERS, CHARGE, DEVICES, DRIVES, FIELDS, HISTORY, LIVE, ROOT, SCHEMA, SERVICES, SPOOL, UUID, WATCHING, boottime, dumps,
+from common import (ANSWERS, CHARGE, DEVICES, DRIVES, FIELDS, HISTORY, LEVEL, LIVE, ROOT, SCHEMA, SERVICES, SPOOL, UUID, WATCHING, boottime, dumps,
                     members, node, process, publish, read, read_safely, root_drive, run, slurp)
 
 HOLE = 180  # seconds without a reading after which nobody can say that nothing changed
@@ -94,7 +95,7 @@ class Sampler:
     def __init__(self):
         self.readers = {
             "adapter": [("The adapter line", self.read_adapter, ("input",))],
-            "gauge": [("The battery gauge", self.read_gauge, ("packV", "socPct", "gaugeAt"))],
+            "gauge": [("The battery gauge", self.read_gauge, ("packV", "socPct", "gaugePct", "gaugeAt"))],
             "firmware": [("The power chip", self.read_firmware, ("firmwareFlags", "piInputV", "watts", "rails"))],
             "system": [
                 ("The clock speed", lambda now: {"frequencyMHz": self.megahertz("scaling_cur_freq")}, ("frequencyMHz",)),
@@ -177,7 +178,8 @@ class Sampler:
         with smbus2.SMBus(ROOT + "/dev/i2c-1") as bus:
             raw = Raw(bus)
             POWER["read_gauge"](raw)
-        return {"packV": raw.words[2] / 12800, "socPct": raw.words[4] / 256, "gaugeAt": now}
+        volts = raw.words[2] / 12800
+        return {"packV": volts, "socPct": self.cells.follow(now, volts, self.value["input"], self.value.get("watts")), "gaugePct": raw.words[4] / 256, "gaugeAt": now}
 
     def read_firmware(self, now):
         flags = re.fullmatch(r"throttled=0x([0-9a-fA-F]+)", run("/usr/bin/vcgencmd", "get_throttled").strip())[1]
@@ -274,6 +276,7 @@ class Sampler:
         self.state = {"boot": self.node["bootId"], "input": None, "since": None, "seen": 0, "changed": False, "soc": None, "step": None, "full": None, "low": 100, "flags": 0}
         row = self.db.execute("SELECT value FROM meta WHERE key='state'").fetchone()
         old = json.loads(row[0]) if row else {}
+        self.cells = cells.Cells(old.get("soc"))
         if old.get("boot") != self.state["boot"]:
             self.emit(0, "boot", "info", "The Pi started", f"From the {DRIVES[self.node['drive']]}, kernel {self.node['kernel']}", ref="boot " + self.state["boot"])
             with self.db:  # when an earlier start never learned the time, its rows stay where they are
@@ -339,7 +342,7 @@ class Sampler:
             self.fulls = [*self.fulls, now] if soc >= 100 else []
             if len(self.fulls) == 3 and not s["full"]:
                 s["full"] = True
-                self.emit(self.fulls[0], "charge.full", "info", "The gauge reads 100%", after, {"pct": 100})
+                self.emit(self.fulls[0], "charge.full", "info", "The cells are full", after, {"pct": 100})
 
     def follow_flags(self, now):
         s, flags, volts = self.state, self.value["firmwareFlags"], self.value["piInputV"]
@@ -412,7 +415,7 @@ class Sampler:
         return {
             "schema": SCHEMA, "seq": self.seq, "capturedAt": self.wall(now), "node": {**self.node, "bootedAt": self.wall(0)},
             "power": {
-                "input": v["input"], "inputSince": v["input"] and self.wall(self.state["since"]), "packV": v["packV"], "socPct": v["socPct"],
+                "input": v["input"], "inputSince": v["input"] and self.wall(self.state["since"]), "packV": v["packV"], "socPct": v["socPct"], "gaugePct": v["gaugePct"],
                 "gaugeAt": self.wall(v["gaugeAt"]), "piInputV": v["piInputV"], "watts": v["watts"], "rails": v["rails"], "declaredSupplyMA": self.supply,
                 "protection": self.guard, "protectionV": 3.3, "trend": v["input"] and self.trend,
             },
@@ -454,6 +457,8 @@ class Sampler:
             self.trend = slope(self.recent)
         self.seq += 1
         publish(LIVE, self.snapshot(now))
+        percent = self.value["socPct"]
+        self.attempt("The percentage for the desktop", lambda: publish(LEVEL, b"" if percent is None else b"%.2f\n" % percent, 0o644))
         self.last["tick"] = now
         if self.events or now - self.last.get("commit", NEVER) >= 60:
             self.commit(now)

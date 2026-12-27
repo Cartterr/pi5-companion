@@ -79,7 +79,7 @@ for account, command, expected in (
     ("pi5c-web", f"touch {run}/live/x", "refused"), ("pi5c-web", f"touch {run}/auth/x", "refused"), ("pi5c-web", f"ls {run}/spool", "refused"), ("pi5c-web", f"echo >> {var}/pi5-companion/history.db", "refused"),
     ("pi5c-web", f"ls {etc}", "refused"), ("pi5c-web", f"ls {var}/pi5-companion-helper", "refused"), ("pi5c-web", f"ls {var}/x1202-charge-20261224", "refused"), ("pi5c-web", f"mv {run}/control.sock {run}/x", "refused"),
     ("pi5c-read", f"cat {run}/auth/clients.json", "refused"), ("pi5c-read", f"ls {etc}", "refused"), ("pi5c-read", f"test -w {run}/control.sock", "refused"), ("pi5c-read", f"touch {run}/watch/x", "refused"),
-    (OWNER, f"cat {var}/pi5-companion/history.db", "refused"), (OWNER, f"cat {run}/live/live.json", "refused"), (OWNER, f"cat {run}/auth/clients.json", "refused"), (OWNER, f"test -w {run}/control.sock", "refused"),
+    (OWNER, f"cat {var}/pi5-companion/history.db", "refused"), (OWNER, f"cat {run}/live/live.json", "refused"), (OWNER, f"cat {run}/level/percent", "allowed"), (OWNER, f"touch {run}/level/x", "refused"), (OWNER, f"cat {run}/auth/clients.json", "refused"), (OWNER, f"test -w {run}/control.sock", "refused"),
     (OWNER, f"touch {run}/watch/x", "refused"), (OWNER, "/usr/local/sbin/pi5-companion clients", "refused"),
 ):
     assert tries(account, command) == expected, (account, command)

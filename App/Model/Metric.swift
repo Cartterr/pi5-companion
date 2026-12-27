@@ -70,7 +70,7 @@ enum Metric: String, CaseIterable, Identifiable, Hashable, Sendable {
     func text(_ s: Snapshot) -> String? { raw(s).map(say) }
     var explains: String {
         switch self {
-        case .charge: "One gauge watches the four cells together and estimates how full they are from their voltage. It says nothing about a single cell, and early in a charge it lags behind."
+        case .charge: "How much of the usable energy is left in the four cells together. The Pi counts what goes in and out and checks it against their voltage. At 0% it shuts down. It says nothing about a single cell."
         case .pack: "The voltage of the four cells, which are wired in parallel. Empty is near 3.2 V, full is 4.2 V."
         case .rail: "The voltage that reaches the Pi through the X1202. The Pi warns below about 4.63 V. This is not the voltage of the cells."
         case .watts: "What the Pi's own power chip adds up over its rails. The USB ports, the fan and the losses on the way are not in it."
@@ -83,7 +83,7 @@ enum Metric: String, CaseIterable, Identifiable, Hashable, Sendable {
     }
     var origin: String {
         switch self {
-        case .charge: "Fuel gauge on the X1202, I2C bus 1, address 0x36, register 0x04, word divided by 256"
+        case .charge: "Worked out on the Pi from the pack voltage, the power it draws and the discharge curve of the EVE 35V cells"
         case .pack: "Fuel gauge on the X1202, I2C bus 1, address 0x36, register 0x02, word divided by 12800"
         case .rail: "vcgencmd pmic_read_adc EXT5V_V"
         case .watts: "vcgencmd pmic_read_adc, volts times amps of every rail, added up"

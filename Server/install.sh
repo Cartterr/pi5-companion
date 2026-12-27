@@ -78,7 +78,7 @@ elif [ -f desktop/Makefile ]; then
 else
     echo "WARNING   desktop is not in this copy, so the ripples on the screen and the glance will not work."
 fi
-for file in common devices sampler helper web; do put 644 lib/$file.py $LIB/$file.py; done
+for file in common cells devices sampler helper web; do put 644 lib/$file.py $LIB/$file.py; done
 put 755 lib/cli.py $LIB/cli.py
 [ "$(cat $LIB/host 2> /dev/null)" = "$host" ] || { echo "$host" > $LIB/host; changed=yes; echo "wrote     $LIB/host"; }
 put 755 uninstall.sh $LIB/uninstall.sh

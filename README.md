@@ -289,10 +289,10 @@ sudo tailscale serve --yes --https=8446 off
 
 ## Tests
 
-The service has 117 unit tests that build a whole pretend Pi in a folder, with its own `/sys`, `/proc` and tools. They run as an ordinary user on Linux. The X1202 part has 14 more that never touch hardware.
+The service has 122 unit tests that build a whole pretend Pi in a folder, with its own `/sys`, `/proc` and tools. They run as an ordinary user on Linux. The X1202 part has 14 more that never touch hardware.
 
 ```bash
-cd Server/tests && python3 -B -m unittest test_helper test_sampler test_web
+cd Server/tests && python3 -B -m unittest test_cells test_helper test_sampler test_web
 cd X1202/tests && PYTHONPATH=.. python3 -B -m unittest test_power test_guard
 ```
 
@@ -320,6 +320,7 @@ The full description is in [docs/contract.md](docs/contract.md).
 
 * It was made for one Pi, one X1202 and one iPhone. The size of the cells and the list of services are written in the code, in `App/Model/Say.swift` and `Server/lib/common.py`. Services that do not exist on your Pi are left out.
 * The time on the cells is worked out from readings and capped by the size of the cells. Nobody has measured a full run yet.
+* The gauge of the X1202 is made for other cells and said 11% with a third left. `Server/lib/cells.py` counts what goes in and out and checks it against the voltage curve of the EVE 35V. Other cells need their own curve there.
 * One gauge reads the four cells together. It cannot tell them apart, so the app does not pretend to.
 * Widgets show the time of their reading, because iOS decides when they may read again.
 * Unpaired devices of the same tailnet share the 32 places for connections.

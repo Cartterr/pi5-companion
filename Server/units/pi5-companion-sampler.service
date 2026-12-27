@@ -16,7 +16,7 @@ OOMScoreAdjust=500
 LimitDATA=512M
 TasksMax=16
 
-ReadWritePaths=/var/lib/pi5-companion /run/pi5-companion/live /run/pi5-companion/spool
+ReadWritePaths=/var/lib/pi5-companion /run/pi5-companion/live /run/pi5-companion/level /run/pi5-companion/spool
 ProtectHome=yes
 PrivateUsers=yes
 RemoveIPC=yes

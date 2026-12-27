@@ -9,7 +9,7 @@ mkdir -m 700 "$root"
 trap 'kill $(jobs -p); wait; rm -rf "$root"' EXIT
 cd "$root"
 mkdir -p sys/class/leds/ACT usr/{bin,share/misc,local/lib/x1202} etc/pi5-companion var/lib/{pi5-companion,pi5-companion-helper} $charge copy \
-    run/pi5-companion/{live,watch,spool,auth,live-charge} run/user/1000/pi5-companion run/systemd/timesync
+    run/pi5-companion/{live,level,watch,spool,auth,live-charge} run/user/1000/pi5-companion run/systemd/timesync
 ln -s /proc /dev .
 for entry in /sys/* /sys/class/*; do [ -e ".$entry" ] || ln -s "$entry" ".$entry"; done
 for file in /usr/bin/{pinctrl,vcgencmd} /usr/bin/labwc /usr/share/misc/usb.ids /usr/local/lib/x1202/power.py /etc/{machine-id,os-release} \
